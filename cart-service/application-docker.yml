@@ -27,6 +27,7 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
+    open-in-view: false
   redis:
     host: redis
     port: 6379
@@ -41,13 +42,7 @@ spring:
 keycloak:
   auth-server-url: https://${KEYCLOAK_HOST}
   realm: ecommerce
-  resource: cart-service
   principle-attribute: preferred_username
-  credentials:
-    secret: "{cipher}9f008174c44b681669d8aa42de552db0a5ae8299bd9172b0d547b4eec9227aa8a30a6a87b37bfc4055401556dfcb797787f489ce77602eb88e4be40876f2a74c"
-  admin:
-    username: "{cipher}1b1605dd29d70df25c643ed64a28779456c1453c2252432b3a77e77ae35935d0"
-    password: "{cipher}9691f299e5d13785d56be58db20a811fbea1b1b8469c6d0b7dfb2040be6eac09"
 
 resilience4j:
   circuitbreaker:
@@ -112,8 +107,5 @@ management:
 logging:
   level:
     com.phumlanidev.cartservice: DEBUG
-    org.hibernate.SQL: DEBUG
-    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
-    #    org.springframework.web: DEBUG
     org.springframework.http.converter.json: DEBUG
     org.springframework.validation: DEBUG

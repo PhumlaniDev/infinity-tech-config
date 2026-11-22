@@ -11,16 +11,21 @@ spring:
 
   # ----- MongoDB--------------------------
   data:
-    mongodb:
-      uri: mongodb://${MONGO_HOST}:27017/productdb
-      auto-index-creation: false
-      username: product_user
-      password: product_pass
+    data:
+      mongodb:
+        host: ${MONGO_HOST}
+        port: 27017
+        database: product_db
+        authentication-database: product_db
+        auto-index-creation: false
+        username: "{cipher}371db4cb56a0ce1501ff14104340249183087faa8632ec6b9320d2dc9f2ffa22"
+        password: "{cipher}92411980ef62d2ad32f93e9bdc8e5647196506103be827e67b19d0f2d13e2d2a"
 
     # ----- Redis--------------------------
     redis:
       host: ${REDIS_HOST}
       port: 6379
+      password: ${REDIS_PASSWORD}
       timeout: 2000ms
       lettuce:
         pool:
@@ -66,7 +71,7 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: https://${KEYCLOAK_HOST}/realms/ecommerce
-          jwk-uri: https://${KEYCLOAK_HOST}/realms/ecommerce/protocol/openid-connect/certs
+          jwk-set-uri: https://${KEYCLOAK_HOST}/realms/ecommerce/protocol/openid-connect/certs
 
 # ----- Eureka--------------------------
 eureka:
@@ -76,15 +81,7 @@ eureka:
 
 # ----- Keycloak--------------------------
 keycloak:
-  auth-server-url: https://${KEYCLOAK_HOST}
-  realm: ecommerce
-  resource: product-service
   principle-attribute: preferred_username
-  credentials:
-    secret: "{cipher}bce5d09009e581ac72c43de760c74be7bd127d01c5edb0254a5c6a6904a0511b5019b4290263d0b3c5cb4399163d2478cfe81638355d0d375f1522d9bbcb6b50"
-  admin:
-    username: "{cipher}1b1605dd29d70df25c643ed64a28779456c1453c2252432b3a77e77ae35935d0"
-    password: "{cipher}9691f299e5d13785d56be58db20a811fbea1b1b8469c6d0b7dfb2040be6eac09"
 
 # ----- Actuator & Metrics--------------------------
 management:
