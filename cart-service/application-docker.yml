@@ -53,6 +53,7 @@ resilience4j:
         failureRateThreshold: 50
         waitDurationInOpenState: 10s
         permittedNumberOfCallsInHalfOpenState: 3
+        ignoreExceptions: feign.FeignException$NotFound
 
   bulkhead:
     instances:
@@ -65,6 +66,7 @@ resilience4j:
       productService:
         maxAttempts: 3
         waitDuration: 2s
+        ignoreExceptions: feign.FeignException$NotFound
 
   ratelimiter:
     instances:
