@@ -16,8 +16,8 @@ spring:
         database: product_db
         authentication-database: product_db
         auto-index-creation: false
-        username: "{cipher}371db4cb56a0ce1501ff14104340249183087faa8632ec6b9320d2dc9f2ffa22"
-        password: "{cipher}92411980ef62d2ad32f93e9bdc8e5647196506103be827e67b19d0f2d13e2d2a"
+        username: "{cipher}7556cfbfc090c2ec0daa6ece1f0cd2313517704c6a98aa26d8b6515064e07608"
+        password: "{cipher}f0b224b2062113939f3c4d7b7b55c77fa12100da49d36bd0bc99ebe92b1fbe18a50654fd691322f21a68801508dc5267"
 
     # ----- Redis--------------------------
     redis:
