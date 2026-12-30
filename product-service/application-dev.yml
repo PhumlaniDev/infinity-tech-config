@@ -10,14 +10,7 @@ spring:
 
     # ----- MongoDB--------------------------
     data:
-      mongodb:
-        host: ${MONGO_HOST:localhost}
-        port: 27017
-        database: product_db
-        authentication-database: product_db
-        auto-index-creation: false
-        username: "{cipher}7556cfbfc090c2ec0daa6ece1f0cd2313517704c6a98aa26d8b6515064e07608"
-        password: "{cipher}f0b224b2062113939f3c4d7b7b55c77fa12100da49d36bd0bc99ebe92b1fbe18a50654fd691322f21a68801508dc5267"
+      mongodb: ${MONGODB_URI}
 
     # ----- Redis--------------------------
     redis:
